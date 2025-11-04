@@ -1,0 +1,50 @@
+I'll quickly verify current free-tier options for hosting a Node/Express backend and static frontend, then give you concise recommendations and steps.
+
+[1 tool called]
+
+I'll check current free-tier statuses for Vercel, Netlify, Cloudflare Pages (frontend) and Render, Railway, Fly.io, Koyeb (backend) to give you reliable options.
+
+[1 tool called]
+
+### Best free options (simple + reliable)
+
+- Vercel (frontend) + Fly.io (backend) — recommended combo
+- Netlify (frontend) + Railway (backend)
+- Cloudflare Pages (frontend) + Koyeb (backend)
+- GitHub Pages (frontend only) + any of the above for backend
+
+### Quick steps: Vercel (frontend) + Fly.io (backend)
+
+1) Deploy backend (Fly.io)
+- Install flyctl
+- In `backend/`:
+  - fly launch --now
+  - Accept defaults; set app port to 4000 when prompted
+  - fly deploy
+- Copy the Fly URL (e.g., https://your-app.fly.dev)
+
+2) Deploy frontend (Vercel)
+- Go to vercel.com → New Project → import your repo
+- Set Root Directory to `frontend`
+- Deploy
+
+3) Point frontend to your backend
+- In `frontend/app.js`, set `API_BASE` to your Fly URL (e.g., https://your-app.fly.dev/api)
+- Redeploy the frontend
+
+### Alternatives
+
+- Netlify (frontend)
+  - New site from Git → root dir `frontend` → Deploy
+- Railway (backend)
+  - Create a new service from repo or “Start from Dockerfile/Node”
+  - Set `PORT=4000`, deploy, copy URL
+- Cloudflare Pages (frontend)
+  - New Project → connect repo → root dir `frontend` → Deploy
+- Koyeb (backend)
+  - New Service → build from Git repo → set `PORT=4000`, deploy
+
+### Notes
+- Ensure CORS is allowed (already enabled in your `backend/server.js`).
+- Free backends may sleep on inactivity (expect a cold start on first request).
+- After backend is live, update `API_BASE` in `frontend/app.js` to your backend URL before redeploying the frontend.
